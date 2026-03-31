@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz Master</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+<div class="app">
+    <h1>⚡ Quiz Master</h1>
+
+    <div class="input-box">
+        <input type="text" id="topic" placeholder="Enter topic...">
+        <button onclick="startQuiz()">Start Quiz</button>
+    </div>
+
+    <div id="progress"></div>
+
+    <div id="quiz"></div>
+
+    <button id="submitBtn" onclick="submitQuiz()">Submit</button>
+
+    <div id="result"></div>
+    <canvas id="chart"></canvas>
+    <div id="roadmap"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="/static/script.js"></script>
+
+</body>
+</html>
