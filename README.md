@@ -1,3 +1,53 @@
+
+
+erDiagram
+
+    USERS ||--o{ ACCESS_WINDOWS : "has"
+    USERS ||--o{ ACCESS_WINDOWS : "creates"
+    USERS ||--o{ ACCESS_LOGS : "generates"
+    USERS ||--o{ AUTH_SESSIONS : "owns"
+    ACCESS_WINDOWS o|--o{ ACCESS_LOGS : "records"
+
+    USERS {
+        string _id PK
+        string name
+        string email UK
+        string password
+        string role
+        datetime createdAt
+    }
+
+    ACCESS_WINDOWS {
+        string _id PK
+        string userId FK
+        datetime startTime
+        datetime endTime
+        string createdBy FK
+        datetime createdAt
+        datetime updatedAt
+    }
+
+    ACCESS_LOGS {
+        string _id PK
+        string userId FK
+        string accessWindowId FK
+        datetime attemptedAt
+        string status
+        string reason
+    }
+
+    AUTH_SESSIONS {
+        string _id PK
+        string userId FK
+        string tokenId
+        datetime expiresAt
+        datetime createdAt
+    }
+
+
+
+
+
 # 🎯 Quiz Master
 
 Quiz Master is a modern AI-powered quiz web application that generates dynamic quizzes based on any topic using Ollama. It provides a real-time quiz experience with a beautiful dark UI, animations, progress tracking, and AI-generated learning roadmaps.
